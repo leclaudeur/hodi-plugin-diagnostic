@@ -89,3 +89,46 @@ export const useAsked = <T>(path: string, on: 'profile' | 'server' = 'profile') 
 
   return state
 }
+
+// How often the sidebar asks again how many articles are new, while the page stays open.
+const UNSEEN_EVERY_MS = 60_000
+
+// Beside Signalements in the server's sidebar: the articles a profile reported since the admin last looked. Asked
+// again when the reports change, when the app comes back on screen, and every minute.
+export const useUnseenCount = () => {
+  const ask = useDiagnosticApi('server')
+  const [count, setCount] = useState(0)
+
+  useEffect(() => {
+    let live = true
+    const load = () =>
+      ask<{ count: number }>('/unseen').then(
+        answer => live && setCount(answer.count),
+        () => {}
+      )
+    const visible = () => {
+      if (document.visibilityState === 'visible') void load()
+    }
+    void load()
+    window.addEventListener(CHANGED, load)
+    document.addEventListener('visibilitychange', visible)
+    const timer = window.setInterval(visible, UNSEEN_EVERY_MS)
+    return () => {
+      live = false
+      window.removeEventListener(CHANGED, load)
+      document.removeEventListener('visibilitychange', visible)
+      window.clearInterval(timer)
+    }
+  }, [ask])
+
+  return count
+}
+
+// The page is open: what was reported until now is seen, and the sidebar's count goes.
+export const useMarkSeen = (articles: number | undefined) => {
+  const ask = useDiagnosticApi('server')
+  useEffect(() => {
+    if (articles === undefined) return
+    void ask('/seen', { method: 'PUT' }).then(reportsChanged, () => {})
+  }, [ask, articles])
+}
