@@ -106,4 +106,10 @@ describe('Serveur › Diagnostic', () => {
     state.who = ADMIN
     assert.equal(await unseen(), 1)
   })
+
+  it('asks for a proof before removing a report or emptying the list, as every red button', () => {
+    const proved = (entry: unknown) => typeof entry === 'object' && entry !== null && 'proof' in entry && entry.proof
+    assert.equal(proved(plugin.serverRoutes?.['DELETE /reports']), true)
+    assert.equal(proved(plugin.routes?.['DELETE /reports/:id']), true)
+  })
 })

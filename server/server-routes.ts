@@ -36,9 +36,13 @@ export const serverRoutes: PluginRoutes = {
     return { body: { limits: readLimits(ctx.db) } }
   },
 
-  'DELETE /reports': async (_request, ctx) => {
-    createStore(ctx.db, 'server').clear()
-    return { status: 204 }
+  // After the admin's password (and app code), as every red button.
+  'DELETE /reports': {
+    proof: true,
+    handler: async (_request, ctx) => {
+      createStore(ctx.db, 'server').clear()
+      return { status: 204 }
+    }
   },
 
   'GET /pack': async (_request, ctx) => {

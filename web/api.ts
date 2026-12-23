@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { usePluginApi, usePluginServerApi } from 'hodi:sdk'
+import { type PluginRequestInit, usePluginApi, usePluginServerApi } from 'hodi:sdk'
 
 // What the web part asks the plugin's server: a profile's own reports (server/routes.ts), and Serveur › Diagnostic
 // (server/server-routes.ts). The event tells every part of it, the reader's button, the section and its entry, that
@@ -48,13 +48,18 @@ export class RequestError extends Error {
   }
 }
 
+// Hodi's own refusal of a proof (a wrong password or code, too many tries), thrown before this plugin reads the
+// answer: its dialog shows it and stays open.
+export const isProofRefusal = (error: unknown) =>
+  !(error instanceof RequestError) && typeof error === 'object' && error !== null && 'status' in error
+
 // Asks the profile's routes, or the server's with on: 'server'.
 export const useDiagnosticApi = (on: 'profile' | 'server' = 'profile') => {
   const profileApi = usePluginApi()
   const serverApi = usePluginServerApi()
   const api = on === 'server' ? serverApi : profileApi
   return useCallback(
-    async <T>(path: string, init?: RequestInit): Promise<T> => {
+    async <T>(path: string, init?: PluginRequestInit): Promise<T> => {
       const response = await api(path, init)
       if (!response.ok) {
         const body = (await response.json().catch(() => null)) as { error?: string } | null

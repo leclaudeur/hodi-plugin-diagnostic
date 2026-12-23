@@ -97,12 +97,16 @@ export const routes: PluginRoutes = {
     }
   },
 
-  'DELETE /reports/:id': async (request, ctx) => {
-    const store = storeOf(ctx, request)
-    if (!store) return NO_PROFILE
-    const id = reportId(request)
-    const removed = id === null ? null : store.remove(id)
-    if (!removed) return { status: 404, body: { error: 'not_found' } }
-    return { status: 204 }
+  // Hodi asks for the person's password (and app code) first, as for every red button.
+  'DELETE /reports/:id': {
+    proof: true,
+    handler: async (request, ctx) => {
+      const store = storeOf(ctx, request)
+      if (!store) return NO_PROFILE
+      const id = reportId(request)
+      const removed = id === null ? null : store.remove(id)
+      if (!removed) return { status: 404, body: { error: 'not_found' } }
+      return { status: 204 }
+    }
   }
 }
