@@ -8,6 +8,11 @@ release pull request raises `version` and moves the lines under it, then the tag
 
 ## [Unreleased]
 
+## [1.0.0-beta.4] - 2026-12-23
+
+New reports counted in the server's sidebar, and a proof before what cannot be undone. Built with
+`@hodi-app/plugin-sdk` 1.0.0-beta.8: needs a Hodi released after 1.0.0-beta.14.
+
 ### Added
 
 - **New reports show on the server's sidebar.** Beside Reports, the number of articles a profile reported since the
