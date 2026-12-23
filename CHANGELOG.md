@@ -14,6 +14,16 @@ release pull request raises `version` and moves the lines under it, then the tag
   server's admin last opened the page, as To do shows its requests. Opening the page clears it. What Hodi spots on its
   own is not counted. Built with `@hodi-app/plugin-sdk` 1.0.0-beta.8: needs a Hodi released after 1.0.0-beta.14.
 
+### Changed
+
+- **Removing a report and emptying the list ask for the password**, and the app's code with two-step verification
+  on, as every red button in Hodi.
+
+### Fixed
+
+- **Every refused screenshot says why** when several are dropped at once, not only the last one.
+- **The pack's gauge reads 0 KB once emptied**, not 1 KB.
+
 ## [1.0.0-beta.3] - 2026-11-25
 
 Reports belong to a profile, on a Hodi with no households. Built with `@hodi-app/plugin-sdk` 1.0.0-beta.7, which writes
