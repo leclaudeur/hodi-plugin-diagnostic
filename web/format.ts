@@ -6,7 +6,9 @@ export const sizeText = (
 ) => {
   const number = (value: number, digits: number) =>
     new Intl.NumberFormat(language, { maximumFractionDigits: digits }).format(value)
-  if (bytes < 1_000_000) return t('size.kb', { value: number(Math.max(1, Math.round(bytes / 1000)), 0) })
+  // Nothing reads 0 Ko; a few bytes still read 1 Ko, never 0.
+  if (bytes < 1_000_000)
+    return t('size.kb', { value: number(bytes === 0 ? 0 : Math.max(1, Math.round(bytes / 1000)), 0) })
   if (bytes < 1_000_000_000) return t('size.mb', { value: number(bytes / 1_000_000, 1) })
   return t('size.gb', { value: number(bytes / 1_000_000_000, 2) })
 }

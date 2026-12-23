@@ -41,30 +41,32 @@ const useCaptureChoice = (
 ) => {
   const { t } = usePluginTranslation()
   const [reading, setReading] = useState(false)
-  const [error, setError] = useState<string | null>(null)
+  // One line per file refused, so two refused at once both say why.
+  const [errors, setErrors] = useState<string[]>([])
 
   const choose = async (chosen: File[]) => {
     if (!chosen.length) return
     setReading(true)
-    setError(null)
+    setErrors([])
     try {
       const taken: File[] = []
-      let refused: string | null = null
+      const refused = new Set<string>()
       for (const file of chosen) {
-        if (files.length + taken.length >= CAPTURES_MAX) refused = t('capture.errors.tooMany', { count: CAPTURES_MAX })
-        else if (file.size > CAPTURE_MAX_BYTES) refused = t('capture.errors.tooBig', { name: file.name })
-        else if (!(await isImage(file))) refused = t('capture.errors.notAnImage', { name: file.name })
+        if (files.length + taken.length >= CAPTURES_MAX)
+          refused.add(t('capture.errors.tooMany', { count: CAPTURES_MAX }))
+        else if (file.size > CAPTURE_MAX_BYTES) refused.add(t('capture.errors.tooBig', { name: file.name }))
+        else if (!(await isImage(file))) refused.add(t('capture.errors.notAnImage', { name: file.name }))
         else taken.push(file)
       }
       if (taken.length) onChange([...files, ...taken])
-      setError(refused)
+      setErrors([...refused])
     } finally {
       setReading(false)
       if (input.current) input.current.value = ''
     }
   }
 
-  return { choose, reading, error }
+  return { choose, reading, errors }
 }
 
 interface CaptureFieldProps {
@@ -79,7 +81,7 @@ const CaptureField = ({ files, onChange, disabled = false }: CaptureFieldProps) 
   const { t } = usePluginTranslation()
   const input = useRef<HTMLInputElement>(null)
   const [over, setOver] = useState(false)
-  const { choose, reading, error } = useCaptureChoice(files, onChange, input)
+  const { choose, reading, errors } = useCaptureChoice(files, onChange, input)
 
   const full = files.length >= CAPTURES_MAX
   const busy = disabled || reading || full
@@ -139,7 +141,11 @@ const CaptureField = ({ files, onChange, disabled = false }: CaptureFieldProps) 
           </ul>
         )}
       </div>
-      {error && <StatusLine tone="error">{error}</StatusLine>}
+      {errors.map(error => (
+        <StatusLine key={error} tone="error">
+          {error}
+        </StatusLine>
+      ))}
     </div>
   )
 }

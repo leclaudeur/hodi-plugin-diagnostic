@@ -1,6 +1,6 @@
 import { Flag, Image, Trash2 } from 'lucide-react'
 import { Button, Dialog, DialogActions, RoundButton, askToConfirm, showError, usePluginTranslation } from 'hodi:sdk'
-import { type Report, reportsChanged, useDiagnosticApi } from './api.ts'
+import { type Report, isProofRefusal, reportsChanged, useDiagnosticApi } from './api.ts'
 import { issuesText } from './format.ts'
 
 interface ReportsDialogProps {
@@ -22,15 +22,19 @@ const ReportsDialog = ({ open, reports, onClose, onAdd }: ReportsDialogProps) =>
       title: t('dialog.removeTitle'),
       message: t('dialog.removeMessage'),
       label: t('dialog.removeButton'),
-      onConfirm: () =>
-        void ask(`/reports/${report.id}`, { method: 'DELETE' }).then(
-          () => {
-            // The last one gone, nothing is left to list.
-            if (reports.length === 1) onClose()
-            reportsChanged()
-          },
-          () => showError(t('dialog.failed'))
-        )
+      proof: {},
+      // A wrong password or code stays in Hodi's dialog; anything else closes it with an error.
+      onConfirm: async proof => {
+        try {
+          await ask(`/reports/${report.id}`, { method: 'DELETE', proof })
+          // The last one gone, nothing is left to list.
+          if (reports.length === 1) onClose()
+          reportsChanged()
+        } catch (error) {
+          if (isProofRefusal(error)) throw error
+          showError(t('dialog.failed'))
+        }
+      }
     })
 
   return (

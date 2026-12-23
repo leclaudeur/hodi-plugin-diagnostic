@@ -1,6 +1,6 @@
 import { Flag } from 'lucide-react'
 import { definePlugin, usePluginTranslation } from 'hodi:sdk'
-import { type Summary, useAsked } from './api.ts'
+import { type Summary, useAsked, useUnseenCount } from './api.ts'
 import DiagnosticPage from './DiagnosticPage.tsx'
 import ReportAction from './ReportAction.tsx'
 import './plugin.css'
@@ -16,5 +16,14 @@ const SectionHint = () => {
 // Every profile reports from the reader; the server's admin gathers the reports and the pack in its space.
 definePlugin({
   readerAction: ReportAction,
-  serverSections: [{ id: 'reports', label: 'sections.reports', icon: Flag, hint: SectionHint, page: DiagnosticPage }]
+  serverSections: [
+    {
+      id: 'reports',
+      label: 'sections.reports',
+      icon: Flag,
+      hint: SectionHint,
+      useCount: useUnseenCount,
+      page: DiagnosticPage
+    }
+  ]
 })

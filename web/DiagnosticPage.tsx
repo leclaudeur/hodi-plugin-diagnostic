@@ -15,7 +15,15 @@ import {
   usePluginLinks,
   usePluginTranslation
 } from 'hodi:sdk'
-import { type ReportedArticle, type Summary, reportsChanged, useAsked, useDiagnosticApi } from './api.ts'
+import {
+  type ReportedArticle,
+  type Summary,
+  isProofRefusal,
+  reportsChanged,
+  useAsked,
+  useDiagnosticApi,
+  useMarkSeen
+} from './api.ts'
 import { issuesText, sizeText } from './format.ts'
 import LimitsCard from './LimitsCard.tsx'
 import ReportedSkeleton from './ReportedSkeleton.tsx'
@@ -36,17 +44,20 @@ const useClear = () => {
       title: t('page.clearTitle'),
       message: t('page.clearMessage'),
       label: t('page.clearButton'),
-      onConfirm: () => {
+      proof: {},
+      // A wrong password or code stays in Hodi's dialog; anything else closes it with an error.
+      onConfirm: async proof => {
         setClearing(true)
-        ask('/reports', { method: 'DELETE' })
-          .then(
-            () => {
-              reportsChanged()
-              showDone(t('page.cleared'))
-            },
-            () => showError(t('page.failed'))
-          )
-          .finally(() => setClearing(false))
+        try {
+          await ask('/reports', { method: 'DELETE', proof })
+          reportsChanged()
+          showDone(t('page.cleared'))
+        } catch (error) {
+          if (isProofRefusal(error)) throw error
+          showError(t('page.failed'))
+        } finally {
+          setClearing(false)
+        }
       }
     })
 
@@ -102,6 +113,8 @@ const PackGauge = ({ summary }: { summary: Summary }) => {
 const DiagnosticPage = ({ layout }: { layout: 'desktop' | 'phone' }) => {
   const { t } = usePluginTranslation()
   const { data, failed } = useAsked<Summary>('/summary', 'server')
+  // Each time the list comes with more articles, they are seen.
+  useMarkSeen(data?.articles)
   const [unfolded, setUnfolded] = useState(false)
   const { clearing, clear } = useClear()
 
