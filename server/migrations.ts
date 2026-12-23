@@ -73,5 +73,7 @@ export const MIGRATIONS = [
   'CREATE TABLE IF NOT EXISTS plugin_diagnostic_limits (key TEXT PRIMARY KEY, value INTEGER NOT NULL)',
   // Hodi has no households any more: a profile's id names it on the whole server, and reports are its own.
   'DROP INDEX IF EXISTS plugin_diagnostic_reports_household',
-  'ALTER TABLE plugin_diagnostic_reports DROP COLUMN household_id'
+  'ALTER TABLE plugin_diagnostic_reports DROP COLUMN household_id',
+  // When the server's admin last opened the reports (seen.ts): one row.
+  'CREATE TABLE IF NOT EXISTS plugin_diagnostic_seen (id INTEGER PRIMARY KEY CHECK (id = 1), at INTEGER NOT NULL)'
 ]

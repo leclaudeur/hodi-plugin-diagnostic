@@ -92,4 +92,18 @@ describe('Serveur › Diagnostic', () => {
     assert.equal(ctx.db.get('SELECT COUNT(*) AS count FROM plugin_diagnostic_report_captures')?.count, 0)
     assert.equal((await summary()).bytes, 0)
   })
+
+  it('counts the articles reported since the admin last looked', async () => {
+    const { call, post, state } = await reported()
+    const unseen = async () => (await call('GET /unseen')).body?.count
+    assert.equal(await unseen(), 2)
+    assert.equal((await call('PUT /seen')).status, 204)
+    assert.equal(await unseen(), 0)
+    // Strictly after the moment it was seen.
+    await new Promise(resolve => setTimeout(resolve, 5))
+    state.who = profile(7)
+    await post({ articleId: 'a3', issues: ['cut'] })
+    state.who = ADMIN
+    assert.equal(await unseen(), 1)
+  })
 })
