@@ -44,7 +44,7 @@
     "captureFailed": "The screenshot could not be sent.",
     "remove": "Remove this report",
     "removeTitle": "Remove this report?",
-    "removeMessage": "It leaves the list and your next pack.",
+    "removeMessage": "It leaves the list of reports.",
     "removeButton": "Remove",
     "issuesPlaceholder": "What’s wrong?",
     "issuesMore": "Anything else?",

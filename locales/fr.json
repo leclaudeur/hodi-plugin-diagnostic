@@ -44,7 +44,7 @@
     "captureFailed": "La capture n’a pas pu être envoyée.",
     "remove": "Retirer ce signalement",
     "removeTitle": "Retirer ce signalement ?",
-    "removeMessage": "Il quitte la liste et ton prochain pack.",
+    "removeMessage": "Il quitte la liste des signalements.",
     "removeButton": "Retirer",
     "issuesPlaceholder": "Qu’est-ce qui ne va pas ?",
     "issuesMore": "Autre chose ?",

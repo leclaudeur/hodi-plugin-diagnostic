@@ -8,6 +8,11 @@ release pull request raises `version` and moves the lines under it, then the tag
 
 ## [Unreleased]
 
+### Fixed
+
+- **Removing a report says what it does.** Its confirmation no longer speaks of a pack, which only the server's admin
+  makes.
+
 ## [1.0.0-beta.4] - 2026-12-23
 
 New reports counted in the server's sidebar, and a proof before what cannot be undone. Built with
