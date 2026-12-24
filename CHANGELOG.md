@@ -12,6 +12,8 @@ release pull request raises `version` and moves the lines under it, then the tag
 
 - **Removing a report says what it does.** Its confirmation no longer speaks of a pack, which only the server's admin
   makes.
+- **A problem already reported is not offered again.** Once an article's problem is reported, Report something else
+  no longer lists it until the admin has handled it; Other always stays.
 
 ## [1.0.0-beta.4] - 2026-12-23
 
