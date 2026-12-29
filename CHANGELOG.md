@@ -8,6 +8,11 @@ release pull request raises `version` and moves the lines under it, then the tag
 
 ## [Unreleased]
 
+### Changed
+
+- **Built with `@hodi-app/plugin-sdk` 1.0.0-beta.9**, whose packing uses tar 8, free of tar 7's advisories. The next
+  release needs Hodi 1.0.0-beta.15 or later.
+
 ## [1.0.0-beta.5] - 2026-12-29
 
 Two fixes in the report form. Built with `@hodi-app/plugin-sdk` 1.0.0-beta.8: needs a Hodi released after
