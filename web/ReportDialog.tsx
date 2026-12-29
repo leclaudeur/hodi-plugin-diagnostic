@@ -68,14 +68,19 @@ const ReportIntro = () => {
 
 interface IssuesProps {
   issues: string[]
+  // Reported on this article and still waiting: not offered again, but « Autre », which can say anything.
+  reported: string[]
   disabled: boolean
   onChange: (issues: string[]) => void
 }
 
 // The problems as tags: the list grows without the dialog growing with it.
-const IssueField = ({ issues, disabled, onChange }: IssuesProps) => {
+const IssueField = ({ issues, reported, disabled, onChange }: IssuesProps) => {
   const { t } = usePluginTranslation()
-  const choices = PICKED.map(issue => ({ id: issue, label: t(`issues.${issue}`) }))
+  const choices = PICKED.filter(issue => issue === 'other' || !reported.includes(issue)).map(issue => ({
+    id: issue,
+    label: t(`issues.${issue}`)
+  }))
   return (
     <ChoiceField
       choices={choices}
@@ -91,6 +96,7 @@ const IssueField = ({ issues, disabled, onChange }: IssuesProps) => {
 
 interface ReportDialogProps {
   article: ReaderArticle
+  reported: string[]
   open: boolean
   onClose: () => void
   // Sent: closes the list it was opened from too.
@@ -99,7 +105,7 @@ interface ReportDialogProps {
 
 // "Signaler un souci": the problems to pick, a note ("Autre" says itself there) and screenshots. Reported already,
 // the article opens ReportsDialog first, and this form comes over it as a stacked card.
-const ReportDialog = ({ article, open, onClose, onSent }: ReportDialogProps) => {
+const ReportDialog = ({ article, reported, open, onClose, onSent }: ReportDialogProps) => {
   const { t } = usePluginTranslation()
   const ask = useDiagnosticApi()
   const [issues, setIssues] = useState<string[]>([])
@@ -149,7 +155,7 @@ const ReportDialog = ({ article, open, onClose, onSent }: ReportDialogProps) => 
     <Dialog open={open} onClose={close} title={t('dialog.title')} intro={<ReportIntro />}>
       {/* One block: the dialog's body scrolls it whole on a short screen, and squeezes none of its fields. */}
       <div className="diagnostic-form">
-        <IssueField issues={issues} disabled={busy} onChange={setIssues} />
+        <IssueField issues={issues} reported={reported} disabled={busy} onChange={setIssues} />
         {/* One field: a precision, or what "Autre" is once it is ticked. */}
         <TextField
           icon={MessageSquare}

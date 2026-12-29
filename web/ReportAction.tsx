@@ -39,6 +39,8 @@ const ReportAction = ({ article }: { article: ReaderArticle }) => {
       />
       <ReportDialog
         article={article}
+        // What is waiting already: the form leaves it out, so the same problem is not reported twice.
+        reported={reports.flatMap(report => report.issues)}
         open={formOpen}
         onClose={() => setFormOpen(false)}
         onSent={() => {
