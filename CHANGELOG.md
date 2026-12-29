@@ -8,6 +8,11 @@ release pull request raises `version` and moves the lines under it, then the tag
 
 ## [Unreleased]
 
+## [1.0.0-beta.5] - 2026-12-29
+
+Two fixes in the report form. Built with `@hodi-app/plugin-sdk` 1.0.0-beta.8: needs a Hodi released after
+1.0.0-beta.14.
+
 ### Fixed
 
 - **Removing a report says what it does.** Its confirmation no longer speaks of a pack, which only the server's admin
@@ -114,7 +119,9 @@ Maintenance only: nothing changes for a household.
 - **Spotted by Hodi**: blocked sites, cut texts and page leftovers, noted on their own.
 - **The pack**: Settings › Diagnostic lists every report and downloads them all as one zip file.
 
-[unreleased]: https://github.com/leclaudeur/hodi-plugin-diagnostic/compare/v1.0.0-beta.3...HEAD
+[unreleased]: https://github.com/leclaudeur/hodi-plugin-diagnostic/compare/v1.0.0-beta.5...HEAD
+[1.0.0-beta.5]: https://github.com/leclaudeur/hodi-plugin-diagnostic/releases/tag/v1.0.0-beta.5
+[1.0.0-beta.4]: https://github.com/leclaudeur/hodi-plugin-diagnostic/releases/tag/v1.0.0-beta.4
 [1.0.0-beta.3]: https://github.com/leclaudeur/hodi-plugin-diagnostic/releases/tag/v1.0.0-beta.3
 [1.0.0-beta.2]: https://github.com/leclaudeur/hodi-plugin-diagnostic/releases/tag/v1.0.0-beta.2
 [1.0.0-beta.1]: https://github.com/leclaudeur/hodi-plugin-diagnostic/releases/tag/v1.0.0-beta.1
